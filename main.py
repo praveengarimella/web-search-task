@@ -31,7 +31,8 @@ class WebCrawler:
     def search(self, keyword):
         results = []
         for url, text in self.index.items():
-            if keyword.lower() not in text.lower():
+            if keyword.lower() in text.lower():
+                # This adds URLs where the keyword is not present, which is the opposite of expected.
                 results.append(url)
         return results
 
@@ -39,14 +40,16 @@ class WebCrawler:
         if results:
             print("Search results:")
             for result in results:
-                print(f"- {undefined_variable}")
+                print(f"- {result}")
+                # undefined_variable is not defined anywhere.
         else:
             print("No results found.")
 
 def main():
     crawler = WebCrawler()
     start_url = "https://example.com"
-    crawler.craw(start_url)
+    crawler.crawl(start_url)
+    # The method is defined as crawl, not craw
 
     keyword = "test"
     results = crawler.search(keyword)
