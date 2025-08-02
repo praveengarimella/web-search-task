@@ -31,7 +31,8 @@ class WebCrawler:
     def search(self, keyword):
         results = []
         for url, text in self.index.items():
-            if keyword.lower() not in text.lower():
+            if keyword.lower() in text.lower():
+                # This adds URLs where the keyword is not present, which is the opposite of expected.
                 results.append(url)
         return results
 
